@@ -26,17 +26,25 @@ with col_right:
 ready = bool(resume.strip() and jd.strip())
 if st.button("Analyze", type="primary", disabled=not ready):
     st.session_state.pop("result", None)
-    with st.spinner("Analyzing..."):
-        try:
-            st.session_state["result"] = analyze(resume, jd)
-        except anthropic.AuthenticationError:
-            st.error("Invalid API key. Check that ANTHROPIC_API_KEY is set correctly in Railway.")
-        except anthropic.RateLimitError:
-            st.error("Rate limit hit. Wait a moment and try again.")
-        except json.JSONDecodeError:
-            st.error("The model returned a response that could not be parsed as JSON. Try submitting again.")
-        except anthropic.APIError as e:
-            st.error(f"Anthropic API error: {e}")
+    progress_placeholder = st.empty()
+    try:
+        def update_progress(chars: int) -> None:
+            progress_placeholder.caption(f"Analyzing... {chars} characters received")
+
+        st.session_state["result"] = analyze(resume, jd, on_progress=update_progress)
+        progress_placeholder.empty()
+    except anthropic.AuthenticationError:
+        progress_placeholder.empty()
+        st.error("Invalid API key. Check that ANTHROPIC_API_KEY is set correctly in Railway.")
+    except anthropic.RateLimitError:
+        progress_placeholder.empty()
+        st.error("Rate limit hit. Wait a moment and try again.")
+    except json.JSONDecodeError:
+        progress_placeholder.empty()
+        st.error("The model returned a response that could not be parsed as JSON. Try submitting again.")
+    except anthropic.APIError as e:
+        progress_placeholder.empty()
+        st.error(f"Anthropic API error: {e}")
 
 if "result" in st.session_state:
     result = st.session_state["result"]
