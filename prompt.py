@@ -29,12 +29,12 @@ You must return ONLY a valid JSON object — no prose, no markdown fences, no ex
       "matches_jd_requirement": "<which JD requirement this maps to>",
       "rewrite_suggestion": "<a specific rewrite or addition to surface this strength explicitly>"
     }
-    // up to 5 items
+    // 3–5 items; only include a hidden strength if it is genuinely non-obvious — a competency a recruiter skimming the resume would likely miss. Do not pad to reach 5.
   ],
   "bullet_rewrites": [
     {
       "original": "<exact or representative bullet from the resume>",
-      "rewritten": "<improved version optimized for this JD>",
+      "rewritten": "<improved version optimized for this JD — one line, under 20 words, drop-in ready. No explanatory clauses, no examples, no parenthetical justifications.>",
       "changes_made": ["<change 1>", "<change 2>", ...],
       "tied_to_jd": "<which JD requirement this bullet now addresses>"
     }

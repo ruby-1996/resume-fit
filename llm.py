@@ -19,5 +19,8 @@ def analyze(resume: str, jd: str) -> dict:
             "content": build_user_message(resume, jd),
         }],
     )
-    text = next(b.text for b in response.content if b.type == "text")
+    text = next(b.text for b in response.content if b.type == "text").strip()
+    if text.startswith("```"):
+        text = text.split("\n", 1)[1]
+        text = text.rsplit("```", 1)[0].strip()
     return json.loads(text)
