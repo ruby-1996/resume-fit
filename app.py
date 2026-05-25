@@ -1,4 +1,5 @@
-import os
+import json
+import anthropic
 import streamlit as st
 from llm import analyze
 
@@ -24,9 +25,18 @@ with col_right:
 
 ready = bool(resume.strip() and jd.strip())
 if st.button("Analyze", type="primary", disabled=not ready):
+    st.session_state.pop("result", None)
     with st.spinner("Analyzing..."):
-        result = analyze(resume, jd)
-    st.session_state["result"] = result
+        try:
+            st.session_state["result"] = analyze(resume, jd)
+        except anthropic.AuthenticationError:
+            st.error("Invalid API key. Check that ANTHROPIC_API_KEY is set correctly in Railway.")
+        except anthropic.RateLimitError:
+            st.error("Rate limit hit. Wait a moment and try again.")
+        except json.JSONDecodeError:
+            st.error("The model returned a response that could not be parsed as JSON. Try submitting again.")
+        except anthropic.APIError as e:
+            st.error(f"Anthropic API error: {e}")
 
 if "result" in st.session_state:
     result = st.session_state["result"]
