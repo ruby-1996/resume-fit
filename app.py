@@ -12,14 +12,14 @@ col_left, col_right = st.columns(2)
 with col_left:
     resume = st.text_area(
         "Resume",
-        height=420,
+        height=280,
         placeholder="Paste the full resume text here...",
     )
 
 with col_right:
     jd = st.text_area(
         "Job Description",
-        height=420,
+        height=280,
         placeholder="Paste the full job description here...",
     )
 
